@@ -1,302 +1,464 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { FaArrowRight, FaLinkedinIn, FaGithub, FaEnvelope } from "react-icons/fa";
-import "./index.css";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { FiArrowRight, FiArrowUpRight, FiCheck, FiCommand, FiCopy, FiFileText, FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
+import DataTerrain from "./components/DataTerrain";
+import ScrambleText from "./components/ScrambleText";
+import ProjectGlyph from "./components/ProjectGlyph";
+import ProjectDrawer from "./components/ProjectDrawer";
+import CommandPalette from "./components/CommandPalette";
+import {
+  categories,
+  certifications,
+  education,
+  experiences,
+  leadership,
+  profile,
+  projects,
+  publications,
+  skillGroups,
+} from "./data";
 
-const projects = [
-  {
-    eyebrow: "AI + Research",
-    title: "Career Recommendation System",
-    metric: "86% relevance",
-    description:
-      "An AI-driven career intelligence platform that combines machine learning, real-time job-market data, and a fine-tuned language model to identify skill gaps and recommend personalized career paths.",
-    bullets: [
-      "Analyzed 1,000+ live job postings to ground recommendations in current market demand.",
-      "Recommended 50+ career paths and validated performance across 100 test profiles.",
-      "Published at IEEE ICISE 2025."
-    ],
-    stack: ["Python", "Machine Learning", "LLM", "NLP"]
-  },
-  {
-    eyebrow: "Data Analytics",
-    title: "Social Media Analytics System",
-    metric: "30K posts",
-    description:
-      "A PostgreSQL-based analytics system built to understand what drives engagement on Instagram and translate behavioral patterns into actionable content strategy.",
-    bullets: [
-      "Investigated 30,000 posts with 30 analytical SQL queries.",
-      "Studied content, audience, and timing across three engagement dimensions.",
-      "Converted findings into recommendations on posting windows, audience behavior, and content performance."
-    ],
-    stack: ["PostgreSQL", "SQL", "Analytics", "Strategy"]
-  },
-  {
-    eyebrow: "Machine Learning",
-    title: "Credit Score Classifier",
-    metric: "96% accuracy",
-    description:
-      "A supervised learning system for automated credit-risk profiling, designed to classify customer credit scores consistently across four risk levels.",
-    bullets: [
-      "Trained a Random Forest model on 8,000+ records across 12 features.",
-      "Performed preprocessing, feature analysis, and model evaluation end to end.",
-      "Achieved 96% classification accuracy."
-    ],
-    stack: ["Python", "Scikit-learn", "Pandas", "Random Forest"]
-  },
-  {
-    eyebrow: "Graph AI + Research",
-    title: "Blockchain Fraud Detection",
-    metric: "89% F1",
-    description:
-      "A graph-based fraud detection framework for identifying suspicious transaction behavior while making model decisions more interpretable.",
-    bullets: [
-      "Modeled a transaction network with 10,000+ nodes, 12 node features, and 8 edge features.",
-      "Used GNNExplainer to surface suspicious transaction patterns.",
-      "Reached 84% precision and 89% F1-score; published at IEEE ICBDS 2025."
-    ],
-    stack: ["GNN", "Explainable AI", "Python", "Graph ML"]
-  }
+const HERO_WORDS = ["clear decisions", "intelligent products", "reliable systems", "measurable impact"];
+const NAV = [
+  ["experience", "Experience"],
+  ["work", "Projects"],
+  ["publications", "Research"],
+  ["education", "Education"],
+  ["contact", "Contact"],
 ];
 
-const experiences = [
-  {
-    role: "Repository Data Analyst",
-    company: "Texas A&M University",
-    meta: "Sep 2026 — Present · College Station, TX",
-    points: [
-      "Manage metadata and collection records in OAKTrust, a 71K+ digital-object institutional repository.",
-      "Process CSV-based datasets and perform metadata quality reviews to improve accuracy, consistency, and discoverability.",
-      "Use user testing and workflow analysis to identify process improvements that strengthen data integrity and repository performance."
-    ]
-  },
-  {
-    role: "Data Science Intern",
-    company: "MindCraft Software",
-    meta: "Jun 2025 — Nov 2025 · Mumbai, India",
-    points: [
-      "Built an end-to-end customer lifetime value model for 20,000+ insurance policies across 18 features, reaching an R² of 92%.",
-      "Engineered a RAG-based insurance document retrieval system across 70 documents using chunking, embeddings, and semantic retrieval.",
-      "Selected for additional AI projects based on model performance and delivery."
-    ]
-  },
-  {
-    role: "Technical Consultant Intern",
-    company: "CocoonIT Services",
-    meta: "Jun 2024 — Aug 2024 · Mumbai, India",
-    points: [
-      "Translated business requirements into functional specifications for Microsoft Dynamics 365 Business Central.",
-      "Mapped sales, purchasing, and billing workflows and executed 30+ functional test scenarios.",
-      "Worked across client and consultant teams to surface process gaps and align ERP workflows with operational needs."
-    ]
-  }
-];
+const reveal = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+};
 
-const skillGroups = [
-  ["Programming", ["Python", "SQL", "Java", "C", "ReactJS", "TypeScript", "HTML", "CSS"]],
-  ["Data & AI", ["Pandas", "NumPy", "Scikit-learn", "OpenCV", "Matplotlib", "Machine Learning", "RAG"]],
-  ["Analytics & Platforms", ["PostgreSQL", "Tableau", "Power BI", "Microsoft Excel", "AWS"]],
-  ["Business", ["Project Coordination", "Business Process Analysis", "Marketing", "Budgeting", "Event Management"]]
-];
-
-function SectionTitle({ kicker, title, copy }) {
+function SectionTitle({ index, kicker, title, copy }) {
   return (
-    <div className="section-heading">
-      <span className="kicker">{kicker}</span>
+    <motion.div className="section-heading" {...reveal}>
+      <span className="kicker">
+        <b>{index}</b> {kicker}
+      </span>
       <h2>{title}</h2>
       {copy && <p>{copy}</p>}
+    </motion.div>
+  );
+}
+
+// Card with a glow that follows the cursor and a slight 3D tilt.
+function SpotlightCard({ className = "", children, onClick, tilt = true, ...rest }) {
+  const ref = useRef(null);
+  const onMove = (e) => {
+    const el = ref.current;
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty("--mx", `${x}px`);
+    el.style.setProperty("--my", `${y}px`);
+    if (tilt && window.matchMedia("(hover: hover)").matches) {
+      const rx = ((y / rect.height) - 0.5) * -5;
+      const ry = ((x / rect.width) - 0.5) * 5;
+      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+  };
+  const onLeave = () => {
+    if (ref.current) ref.current.style.transform = "";
+  };
+  return (
+    <div ref={ref} className={`spotlight ${className}`} onPointerMove={onMove} onPointerLeave={onLeave} onClick={onClick} {...rest}>
+      {children}
     </div>
   );
 }
 
+function useActiveSection(ids) {
+  const [active, setActive] = useState(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id));
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [ids]);
+  return active;
+}
+
+const NAV_IDS = NAV.map(([id]) => id);
+
 function App() {
+  const [filter, setFilter] = useState("All");
+  const [openProject, setOpenProject] = useState(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [toast, setToast] = useState("");
+  const active = useActiveSection(NAV_IDS);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+  const timelineRef = useRef(null);
+  const { scrollYProgress: timelineProgress } = useScroll({ target: timelineRef, offset: ["start 75%", "end 60%"] });
+
+  // Page-wide soft glow that trails the cursor.
+  useEffect(() => {
+    const onMove = (e) => {
+      document.documentElement.style.setProperty("--cx", `${e.clientX}px`);
+      document.documentElement.style.setProperty("--cy", `${e.clientY}px`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  const showToast = useCallback((msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(""), 2200);
+  }, []);
+
+  const copyEmail = useCallback(() => {
+    const done = () => showToast("Email copied to clipboard");
+    if (navigator.clipboard) navigator.clipboard.writeText(profile.email).then(done, () => (window.location.href = `mailto:${profile.email}`));
+    else window.location.href = `mailto:${profile.email}`;
+  }, [showToast]);
+
+  const closeProject = useCallback(() => setOpenProject(null), []);
+  const visible = projects.filter((p) => filter === "All" || p.categories.includes(filter));
+  const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+
   return (
     <div className="site-shell">
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
+      <motion.div className="progress" style={{ scaleX: progress }} />
+      <div className="cursor-glow" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
 
       <header className="nav-wrap">
-        <a className="brand" href="#top" aria-label="Meet Kothari home">
+        <a className="brand" href="#top" aria-label={`${profile.name}, back to top`}>
           <span className="brand-mark">MK</span>
-          <span className="brand-copy">Meet Kothari</span>
+          <span className="brand-copy">{profile.name}</span>
         </a>
-        <nav className="nav-links" aria-label="Primary navigation">
-          <a href="#experience">Experience</a>
-          <a href="#work">Projects</a>
-          <a href="#education">Education</a>
-          <a href="#leadership">Leadership</a>
-          <a href="#contact">Contact</a>
+        <nav className="nav-links" aria-label="Primary">
+          {NAV.map(([id, label]) => (
+            <a key={id} href={`#${id}`} className={active === id ? "is-active" : ""}>
+              {label}
+            </a>
+          ))}
         </nav>
-        <a className="nav-cta" href="/MeetKothari-Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        <div className="nav-actions">
+          <button className="kbd-button" onClick={() => setPaletteOpen(true)} aria-label="Open command menu">
+            <FiCommand />
+            <span className="kbd-label">{isMac ? "⌘K" : "Ctrl K"}</span>
+            <span className="menu-label">Menu</span>
+          </button>
+          <a className="nav-cta" href={profile.resume} target="_blank" rel="noreferrer">
+            Résumé <FiArrowUpRight />
+          </a>
+        </div>
       </header>
 
       <main id="top">
-        <section className="hero section">
-          <motion.div
-            className="hero-copy"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: .7 }}
-          >
-<p className="hero-kicker">MS-MIS @ Texas A&M · Data + AI + Business Systems</p>
-            <h1>I turn complex data into <em>clear decisions</em> and intelligent products.</h1>
+        <section className="hero">
+          <DataTerrain />
+          <div className="hero-fade" />
+          <motion.div className="hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
+            <p className="hero-kicker">
+              <span className="pulse-dot" /> MS-MIS @ Texas A&M · Data + AI + Business Systems
+            </p>
+            <h1>
+              I turn complex data into <ScrambleText words={HERO_WORDS} />
+            </h1>
             <p className="hero-lede">
-              I’m Meet Kothari, a Management Information Systems graduate student at Texas A&M building at the intersection
-              of analytics, machine learning, enterprise systems, and product-minded problem solving.
+              I’m Meet Kothari, a Management Information Systems graduate student at Texas A&M. I build data platforms,
+              machine-learning models and analytics that hold up to scrutiny, and I care just as much about how they fit
+              into real workflows, decisions and organizations.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">Explore my work <FaArrowRight /></a>
-              <a className="button button-ghost" href="mailto:meet.kothari@tamu.edu">Let’s connect</a>
+              <a className="button button-primary" href="#work">
+                Explore my work <FiArrowRight />
+              </a>
+              <a className="button button-ghost" href={profile.resume} target="_blank" rel="noreferrer">
+                <FiFileText /> View résumé
+              </a>
             </div>
             <div className="hero-social">
-              <a href="https://www.linkedin.com/in/meet-kothari08" target="_blank" rel="noreferrer"><FaLinkedinIn /> LinkedIn</a>
-              <a href="https://github.com/meetkothari-08" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a>
-              <a href="mailto:meet.kothari@tamu.edu"><FaEnvelope /> Email</a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                <FiLinkedin /> LinkedIn
+              </a>
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                <FiGithub /> GitHub
+              </a>
+              <a href={`mailto:${profile.email}`}>
+                <FiMail /> {profile.email}
+              </a>
+              <span>
+                <FiMapPin /> {profile.location}
+              </span>
             </div>
           </motion.div>
-
-</section>
-
-        <section className="proof-strip">
-          <span>Machine Learning</span><i />
-          <span>Data Analytics</span><i />
-          <span>Information Systems</span><i />
-          <span>Research</span><i />
-          <span>Business Process Analysis</span>
+          <div className="hero-hint" aria-hidden="true">
+            move your cursor · click to send a ripple
+          </div>
         </section>
 
-        <section id="experience" className="section experience-section">
+        <section className="marquee" aria-label="Focus areas">
+          <div className="marquee-track">
+            {[0, 1].map((k) => (
+              <div key={k} aria-hidden={k === 1}>
+                {["Machine Learning", "Data Engineering", "RAG & LLMs", "Analytics & BI", "Information Systems", "Recommender Systems", "Research", "Business Process Analysis"].map((s) => (
+                  <span key={s}>
+                    {s}
+                    <i />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" className="section">
           <SectionTitle
+            index="01"
             kicker="Experience"
-            title="Working across data, AI, and enterprise systems."
-            copy="My experience spans university data operations, applied machine learning, and client-facing ERP consulting."
+            title="Working across data, AI and enterprise systems."
+            copy="University data operations, applied machine learning in insurance, and client-facing ERP consulting."
           />
-          <div className="timeline">
-            {experiences.map((exp, index) => (
-              <motion.article
-                className="timeline-item"
-                key={exp.role}
-                initial={{ opacity: 0, x: index % 2 ? 18 : -18 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: .3 }}
-                transition={{ duration: .5 }}
-              >
+          <div className="timeline" ref={timelineRef}>
+            <motion.div className="timeline-fill" style={{ scaleY: timelineProgress }} />
+            {experiences.map((exp) => (
+              <motion.article className="timeline-item" key={exp.role} {...reveal}>
                 <div className="timeline-dot" />
-                <div className="timeline-meta">{exp.meta}</div>
+                <div className="timeline-meta">
+                  <span>{exp.period}</span>
+                  <span>{exp.place}</span>
+                </div>
                 <div className="timeline-content">
                   <h3>{exp.role}</h3>
                   <p className="company">{exp.company}</p>
-                  <ul>{exp.points.map(point => <li key={point}>{point}</li>)}</ul>
+                  <ul>
+                    {exp.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <div className="chips">
+                    {exp.tags.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
                 </div>
               </motion.article>
             ))}
           </div>
         </section>
 
-        <section id="work" className="section projects-section">
+        <section id="work" className="section">
           <SectionTitle
+            index="02"
             kicker="Selected work"
             title="Projects with measurable outcomes."
-            copy="A selection of research and applied analytics projects where the technical work is tied to a clear problem, method, and result."
+            copy="From data platforms to recommender systems: each one ties the technical work to a clear problem, method and result. Open any card for the full story."
           />
-          <div className="projects-list">
-            {projects.map((project, index) => (
-              <motion.article
-                className="project-row"
-                key={project.title}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: .2 }}
-                transition={{ duration: .55, delay: index * .05 }}
-              >
-                <div className="project-index">0{index + 1}</div>
-                <div className="project-main">
-                  <div className="project-topline">
-                    <span>{project.eyebrow}</span>
-                    <strong>{project.metric}</strong>
-                  </div>
-                  <h3>{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
-                  <ul>{project.bullets.map(item => <li key={item}>{item}</li>)}</ul>
-                  <div className="chips">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
-                </div>
-              </motion.article>
-            ))}
+          <motion.div className="filters" role="tablist" aria-label="Filter projects" {...reveal}>
+            {categories.map((c) => {
+              const count = c === "All" ? projects.length : projects.filter((p) => p.categories.includes(c)).length;
+              return (
+                <button key={c} role="tab" aria-selected={filter === c} className={filter === c ? "is-active" : ""} onClick={() => setFilter(c)}>
+                  {filter === c && <motion.span layoutId="filter-pill" className="filter-pill" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
+                  <span className="filter-text">
+                    {c} <small>{count}</small>
+                  </span>
+                </button>
+              );
+            })}
+          </motion.div>
+
+          <motion.div layout className="bento">
+            <AnimatePresence mode="popLayout">
+              {visible.map((p, i) => (
+                <motion.div
+                  layout
+                  key={p.id}
+                  className={`bento-cell ${p.featured && filter === "All" ? "is-featured" : ""}`}
+                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.4, delay: i * 0.03 }}
+                >
+                  <SpotlightCard
+                    className="project-card"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Open details for ${p.title}`}
+                    onClick={() => setOpenProject(p)}
+                    onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpenProject(p))}
+                  >
+                    <div className="card-visual">
+                      <ProjectGlyph type={p.glyph} seed={p.id} />
+                    </div>
+                    <div className="card-body">
+                      <div className="card-topline">
+                        <span>{p.categories[0]}</span>
+                        {p.badge ? <em className="badge">{p.badge}</em> : <span>{p.year}</span>}
+                      </div>
+                      <h3>{p.title}</h3>
+                      <p>{p.tagline}</p>
+                      <div className="card-footer">
+                        <div className="card-metric">
+                          <strong>{p.metric.value}</strong>
+                          <span>{p.metric.label}</span>
+                        </div>
+                        <span className="card-open" aria-hidden="true">
+                          <FiArrowUpRight />
+                        </span>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </section>
+
+        <section id="publications" className="section">
+          <SectionTitle index="03" kicker="Research" title="Published work." copy="Two peer-reviewed papers from my undergraduate research in applied machine learning." />
+          <div className="pubs">
+            {publications.map((pub, i) => {
+              const project = projects.find((p) => p.id === pub.project);
+              return (
+                <motion.div key={pub.title} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}>
+                  <SpotlightCard className="pub-card" tilt={false}>
+                    <span className="pub-venue">{pub.venue}</span>
+                    <h3>{pub.title}</h3>
+                    <p>{pub.note}</p>
+                    {project && (
+                      <button className="text-link" onClick={() => setOpenProject(project)}>
+                        See the project <FiArrowRight />
+                      </button>
+                    )}
+                  </SpotlightCard>
+                </motion.div>
+              );
+            })}
           </div>
         </section>
 
-        <section id="education" className="section about-grid education-section">
-          <div>
-            <SectionTitle kicker="Education" title="The foundation behind my work." />
-            <p className="about-copy">
-              I’m pursuing an MS in Management Information Systems at Texas A&M University’s Mays Business School after
-              completing a B.Tech in Computer Science and Engineering with a Data Science specialization at D.J. Sanghvi College of Engineering.
-              That path gives me a useful dual lens: I enjoy building models and data systems, but I’m equally interested in how they fit into
-              workflows, decisions, users, and organizations.
-            </p>
-            <div className="education-card">
-              <div>
-                <span>2026 — 2028</span>
-                <h4>Texas A&M University · Mays Business School</h4>
-                <p>MS in Management Information Systems · GPA 4.0/4.0</p>
-              </div>
-              <div>
-                <span>2022 — 2026</span>
-                <h4>D.J. Sanghvi College of Engineering</h4>
-                <p>B.Tech CSE, Data Science Specialization · GPA 3.71/4.0</p>
-              </div>
+        <section id="education" className="section">
+          <SectionTitle
+            index="04"
+            kicker="Education & leadership"
+            title="Engineering roots, business lens."
+            copy="A computer science degree taught me to build models and systems; an MIS degree is teaching me how they create value inside organizations."
+          />
+          <div className="edu-grid">
+            <div className="edu-list">
+              {education.map((e) => (
+                <motion.div className="edu-item" key={e.school} {...reveal}>
+                  <span className="mono">{e.period}</span>
+                  <h3>{e.school}</h3>
+                  <p>{e.degree}</p>
+                  <strong>{e.detail}</strong>
+                </motion.div>
+              ))}
+            </div>
+            <div className="lead-list">
+              {leadership.map((l, i) => (
+                <motion.div key={l.role} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}>
+                  <SpotlightCard className="lead-card" tilt={false}>
+                    <span className="mono">{l.period}</span>
+                    <h3>
+                      {l.role} <span>· {l.org}</span>
+                    </h3>
+                    <p>{l.text}</p>
+                  </SpotlightCard>
+                </motion.div>
+              ))}
             </div>
           </div>
-
         </section>
 
-        <section id="leadership" className="section leadership-section">
-          <SectionTitle kicker="Leadership" title="Leading beyond the classroom." copy="Teamwork, ownership, communication, and turning ambitious ideas into outcomes." />
-          <div className="leadership-grid">
-            <article className="leadership-card">
-              <span className="kicker">DJS Speedsters · Mar 2023 — Sep 2025</span>
-              <h3>Marketing Head</h3>
-              <p>Led a 15-member marketing team, secured two sponsorships totaling $12,700, and represented the team at FMAE MotoStudent, presenting the Cost Report.</p>
-</article>
-            <article className="leadership-card">
-              <span className="kicker">Society for Data Science (S4DS) · Aug 2023 — May 2025</span>
-              <h3>Publicity Head</h3>
-              <p>Led publicity campaigns for major technical events, including the national-level DataHack hackathon, helping drive 1,300+ student registrations from across India through targeted event promotion and outreach.</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="section skills-section">
-          <SectionTitle kicker="Toolkit" title="The tools I use to move from question to outcome." />
+        <section id="skills" className="section">
+          <SectionTitle index="05" kicker="Toolkit" title="The tools I use to move from question to outcome." />
           <div className="skills-grid">
-            {skillGroups.map(([label, skills]) => (
-              <article className="skill-group" key={label}>
-                <h3>{label}</h3>
-                <div className="skill-list">{skills.map(skill => <span key={skill}>{skill}</span>)}</div>
-              </article>
+            {skillGroups.map((g, i) => (
+              <motion.div key={g.label} {...reveal} transition={{ ...reveal.transition, delay: (i % 3) * 0.06 }}>
+                <SpotlightCard className="skill-group" tilt={false}>
+                  <h3>
+                    <span className="mono">{String(i + 1).padStart(2, "0")}</span> {g.label}
+                  </h3>
+                  <div className="chips">
+                    {g.items.map((s) => (
+                      <span key={s}>{s}</span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </motion.div>
             ))}
           </div>
           <div className="certifications">
-            <span>AWS Academy — Cloud Foundations</span>
-            <span>Accenture North America — Data Analytics & Visualization Job Simulation</span>
+            <span className="mono">Certifications</span>
+            {certifications.map((c) => (
+              <span key={c} className="cert">
+                <FiCheck /> {c}
+              </span>
+            ))}
           </div>
         </section>
 
         <section id="contact" className="section contact-section">
-          <div>
-            <span className="kicker">Let’s build something useful</span>
-            <h2>Have a data, AI, analytics, or systems problem worth solving?</h2>
-          </div>
-          <div className="contact-actions">
-            <a className="button button-primary" href="mailto:meet.kothari@tamu.edu">meet.kothari@tamu.edu <FaArrowRight /></a>
-            <a className="text-link" href="https://www.linkedin.com/in/meet-kothari08" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
-          </div>
+          <motion.div {...reveal}>
+            <span className="kicker">
+              <b>06</b> Contact
+            </span>
+            <h2>
+              Have a data, AI or systems problem <em>worth solving?</em>
+            </h2>
+            <p className="contact-copy">I’m always happy to talk about internships, research and data roles. The fastest way to reach me is email.</p>
+          </motion.div>
+          <motion.div className="contact-actions" {...reveal}>
+            <button className="email-big" onClick={copyEmail} aria-label={`Copy ${profile.email}`}>
+              <span>{profile.email}</span>
+              <FiCopy />
+            </button>
+            <div className="contact-links">
+              <a className="button button-primary" href={`mailto:${profile.email}`}>
+                Send an email <FiArrowRight />
+              </a>
+              <a className="button button-ghost" href={profile.linkedin} target="_blank" rel="noreferrer">
+                <FiLinkedin /> LinkedIn
+              </a>
+              <a className="button button-ghost" href={profile.github} target="_blank" rel="noreferrer">
+                <FiGithub /> GitHub
+              </a>
+            </div>
+          </motion.div>
         </section>
       </main>
 
       <footer>
-        <span>© {new Date().getFullYear()} Meet Kothari</span>
-        <span>Designed around data, systems, and outcomes.</span>
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>
+          Press <kbd>{isMac ? "⌘" : "Ctrl"}</kbd> <kbd>K</kbd> to navigate
+        </span>
+        <span>Built with React &amp; a lot of data points.</span>
       </footer>
+
+      <ProjectDrawer project={openProject} onClose={closeProject} />
+      <CommandPalette
+        open={paletteOpen}
+        setOpen={setPaletteOpen}
+        projects={projects}
+        profile={profile}
+        onOpenProject={setOpenProject}
+        onCopyEmail={copyEmail}
+      />
+      <AnimatePresence>
+        {toast && (
+          <motion.div className="toast" role="status" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}>
+            <FiCheck /> {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
