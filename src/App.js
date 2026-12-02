@@ -24,6 +24,7 @@ const NAV = [
   ["work", "Projects"],
   ["publications", "Research"],
   ["education", "Education"],
+  ["leadership", "Leadership"],
   ["contact", "Contact"],
 ];
 
@@ -353,40 +354,48 @@ function App() {
         <section id="education" className="section">
           <SectionTitle
             index="04"
-            kicker="Education & leadership"
+            kicker="Education"
             title="Engineering roots, business lens."
             copy="A computer science degree taught me to build models and systems; an MIS degree is teaching me how they create value inside organizations."
           />
           <div className="edu-grid">
-            <div className="edu-list">
-              {education.map((e) => (
-                <motion.div className="edu-item" key={e.school} {...reveal}>
+            {education.map((e, i) => (
+              <motion.div key={e.school} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}>
+                <SpotlightCard className="edu-card" tilt={false}>
                   <span className="mono">{e.period}</span>
                   <h3>{e.school}</h3>
                   <p>{e.degree}</p>
                   {e.coursework && <p className="edu-course">{e.coursework}</p>}
                   <strong>{e.detail}</strong>
-                </motion.div>
-              ))}
-            </div>
-            <div className="lead-list">
-              {leadership.map((l, i) => (
-                <motion.div key={l.role} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}>
-                  <SpotlightCard className="lead-card" tilt={false}>
-                    <span className="mono">{l.period}</span>
-                    <h3>
-                      {l.role} <span>· {l.org}</span>
-                    </h3>
-                    <p>{l.text}</p>
-                  </SpotlightCard>
-                </motion.div>
-              ))}
-            </div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        <section id="leadership" className="section">
+          <SectionTitle
+            index="05"
+            kicker="Leadership"
+            title="Leading beyond the classroom."
+            copy="Teamwork, ownership and communication: turning ambitious ideas into outcomes with real teams and real budgets."
+          />
+          <div className="lead-grid">
+            {leadership.map((l, i) => (
+              <motion.div key={l.role} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}>
+                <SpotlightCard className="lead-card" tilt={false}>
+                  <span className="mono">{l.period}</span>
+                  <h3>{l.role}</h3>
+                  <p className="lead-org">{l.org}</p>
+                  <p>{l.text}</p>
+                </SpotlightCard>
+              </motion.div>
+            ))}
           </div>
         </section>
 
         <section id="skills" className="section">
-          <SectionTitle index="05" kicker="Toolkit" title="The tools I use to move from question to outcome." />
+          <SectionTitle index="06" kicker="Toolkit" title="The tools I use to move from question to outcome." />
           <div className="skills-grid">
             {skillGroups.map((g, i) => (
               <motion.div key={g.label} {...reveal} transition={{ ...reveal.transition, delay: (i % 3) * 0.06 }}>
@@ -422,7 +431,7 @@ function App() {
         <section id="contact" className="section contact-section">
           <motion.div {...reveal}>
             <span className="kicker">
-              <b>06</b> Contact
+              <b>07</b> Contact
             </span>
             <h2>
               Have a data, AI or systems problem <em>worth solving?</em>

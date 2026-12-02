@@ -198,17 +198,15 @@ main,footer,.nav-wrap{position:relative;z-index:2}
 .text-link-muted{color:var(--soft)}
 
 /* ---------- education & leadership ---------- */
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.edu-list{border-top:1px solid var(--line)}
-.edu-item{padding:28px 0;border-bottom:1px solid var(--line)}
-.edu-item h3{font-size:22px;letter-spacing:-.02em;margin:10px 0 6px}
-.edu-item p{color:var(--muted);margin:0 0 12px}
-.edu-item .edu-course{font-size:13px;line-height:1.6;margin-top:-4px}
-.edu-item strong{display:inline-block;font-family:var(--mono);font-weight:500;font-size:12px;color:var(--accent);border:1px solid rgba(184,255,99,.3);border-radius:999px;padding:5px 10px}
-.lead-list{display:grid;gap:16px}
-.lead-card{padding:26px}
-.lead-card h3{font-size:22px;letter-spacing:-.025em;margin:12px 0 10px}
-.lead-card h3 span{color:var(--muted);font-weight:600;font-size:16px}
+.edu-grid,.lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.edu-grid>div,.lead-grid>div{display:flex}
+.edu-card,.lead-card{padding:30px;width:100%;display:flex;flex-direction:column}
+.edu-card h3{font-size:24px;letter-spacing:-.025em;margin:14px 0 6px}
+.edu-card p{color:var(--soft);margin:0 0 12px}
+.edu-card .edu-course{color:var(--muted);font-size:13px;line-height:1.6}
+.edu-card strong{align-self:flex-start;margin-top:auto;font-family:var(--mono);font-weight:500;font-size:12px;color:var(--accent);border:1px solid rgba(184,255,99,.3);border-radius:999px;padding:5px 10px}
+.lead-card h3{font-size:30px;letter-spacing:-.035em;margin:16px 0 4px}
+.lead-card .lead-org{color:var(--accent);font-weight:700;margin:0 0 16px}
 .lead-card p{color:var(--muted);line-height:1.7;margin:0;font-size:15px}
 
 /* ---------- skills ---------- */
@@ -257,7 +255,7 @@ footer{width:min(calc(100% - 40px),var(--max));margin:auto;border-top:1px solid 
   .menu-label{display:inline}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .edu-grid,.contact-section{grid-template-columns:1fr}
+  .contact-section{grid-template-columns:1fr}
   .contact-section{gap:36px;align-items:start}
 }
 @media(max-width:860px){
@@ -265,7 +263,7 @@ footer{width:min(calc(100% - 40px),var(--max));margin:auto;border-top:1px solid 
   .section-heading .kicker{display:flex;margin-bottom:16px;padding:0}
   .timeline{margin-left:0}
   .timeline-item{grid-template-columns:1fr;gap:12px;padding-left:30px}
-  .pubs{grid-template-columns:1fr}
+  .pubs,.edu-grid,.lead-grid{grid-template-columns:1fr}
   .hero-fade{background:linear-gradient(0deg,var(--bg) 0%,rgba(7,16,14,.55) 55%,rgba(7,16,14,.35) 100%)}
 }
 @media(max-width:640px){
@@ -289,7 +287,7 @@ footer{width:min(calc(100% - 40px),var(--max));margin:auto;border-top:1px solid 
   .is-featured:first-child .card-visual{min-height:200px}
   .timeline-content h3{font-size:23px}
   .drawer{padding:22px 20px 40px}
-  .pub-card,.lead-card{padding:22px}
+  .pub-card,.lead-card,.edu-card{padding:22px}
   .contact-links .button{flex:1}
   .contact-section{padding-bottom:80px}
   footer{flex-direction:column;align-items:flex-start;gap:8px}
