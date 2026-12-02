@@ -331,11 +331,18 @@ function App() {
                     <span className="pub-venue">{pub.venue}</span>
                     <h3>{pub.title}</h3>
                     <p>{pub.note}</p>
-                    {project && (
-                      <button className="text-link" onClick={() => setOpenProject(project)}>
-                        See the project <FiArrowRight />
-                      </button>
-                    )}
+                    <div className="pub-links">
+                      {pub.link && (
+                        <a className="text-link" href={pub.link} target="_blank" rel="noreferrer">
+                          Read on IEEE Xplore <FiArrowUpRight />
+                        </a>
+                      )}
+                      {project && (
+                        <button className="text-link text-link-muted" onClick={() => setOpenProject(project)}>
+                          See the project <FiArrowRight />
+                        </button>
+                      )}
+                    </div>
                   </SpotlightCard>
                 </motion.div>
               );
@@ -357,6 +364,7 @@ function App() {
                   <span className="mono">{e.period}</span>
                   <h3>{e.school}</h3>
                   <p>{e.degree}</p>
+                  {e.coursework && <p className="edu-course">{e.coursework}</p>}
                   <strong>{e.detail}</strong>
                 </motion.div>
               ))}
@@ -397,11 +405,17 @@ function App() {
           </div>
           <div className="certifications">
             <span className="mono">Certifications</span>
-            {certifications.map((c) => (
-              <span key={c} className="cert">
-                <FiCheck /> {c}
-              </span>
-            ))}
+            {certifications.map((c) =>
+              c.url ? (
+                <a key={c.name} className="cert cert-link" href={c.url} target="_blank" rel="noreferrer">
+                  <FiCheck /> {c.name} <FiArrowUpRight />
+                </a>
+              ) : (
+                <span key={c.name} className="cert">
+                  <FiCheck /> {c.name}
+                </span>
+              )
+            )}
           </div>
         </section>
 

@@ -185,7 +185,7 @@ main,footer,.nav-wrap{position:relative;z-index:2}
 .drawer-list{padding-left:18px;margin:0;color:var(--soft);line-height:1.7;font-size:15px}
 .drawer-list li{margin:9px 0}
 .drawer-list li::marker{color:var(--accent)}
-.drawer-link{margin-top:32px}
+.drawer-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 
 /* ---------- publications ---------- */
 .pubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -194,6 +194,8 @@ main,footer,.nav-wrap{position:relative;z-index:2}
 .pub-venue{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#0b120e;background:var(--accent);padding:6px 10px;border-radius:999px}
 .pub-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.2;letter-spacing:-.01em;margin:22px 0 14px}
 .pub-card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 24px}
+.pub-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px 22px}
+.text-link-muted{color:var(--soft)}
 
 /* ---------- education & leadership ---------- */
 .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
@@ -201,6 +203,7 @@ main,footer,.nav-wrap{position:relative;z-index:2}
 .edu-item{padding:28px 0;border-bottom:1px solid var(--line)}
 .edu-item h3{font-size:22px;letter-spacing:-.02em;margin:10px 0 6px}
 .edu-item p{color:var(--muted);margin:0 0 12px}
+.edu-item .edu-course{font-size:13px;line-height:1.6;margin-top:-4px}
 .edu-item strong{display:inline-block;font-family:var(--mono);font-weight:500;font-size:12px;color:var(--accent);border:1px solid rgba(184,255,99,.3);border-radius:999px;padding:5px 10px}
 .lead-list{display:grid;gap:16px}
 .lead-card{padding:26px}
@@ -216,6 +219,7 @@ main,footer,.nav-wrap{position:relative;z-index:2}
 .certifications{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
 .cert{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
 .cert svg{color:var(--accent)}
+.cert-link:hover{color:var(--text)}
 
 /* ---------- contact ---------- */
 .contact-section{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;padding-bottom:110px}

@@ -10,7 +10,7 @@ export const profile = {
   resume: "/MeetKothari-Resume.pdf",
 };
 
-export const categories = ["All", "AI / ML", "Data Engineering", "Analytics", "Full-stack"];
+export const categories = ["All", "AI / ML", "Data Engineering", "Analytics"];
 
 export const projects = [
   {
@@ -38,21 +38,21 @@ export const projects = [
     title: "CareerRec",
     tagline: "AI career recommendation system with learning-to-rank and an LLM advisor",
     year: "2025",
-    categories: ["AI / ML", "Full-stack"],
+    categories: ["AI / ML"],
     glyph: "rank",
     featured: true,
     badge: "IEEE Published",
-    metric: { value: "97%", label: "relevance@3 on held-out profiles" },
+    metric: { value: "86%", label: "relevance across 100 test profiles (IEEE)" },
     summary:
       "Reads a free-text profile and recommends the best-fitting of 56 career paths, with calibrated match scores, a demand-weighted skill-gap analysis, course suggestions and a personalised LLM report.",
     highlights: [
       "Two-stage ranker: a PyTorch two-tower network and market-demand signals feed a LightGBM LambdaMART model (NDCG@5 0.966, top-1 accuracy 95%).",
       "Grounded recommendations in 1,200 job postings with a 337-skill taxonomy extractor; explanations via TreeSHAP.",
       "FastAPI service at ~10 ms per recommendation, React + TypeScript frontend, QLoRA fine-tuning pipeline for the advisor.",
-      "Research version published at IEEE ICISE 2025 (86% relevance across 100 test profiles).",
+      "Published at IEEE ICISE 2025; the open-source rebuild reaches 97% relevance@3 on held-out profiles.",
     ],
     stack: ["PyTorch", "LightGBM", "scikit-learn", "FastAPI", "React", "TypeScript", "MLflow", "QLoRA"],
-    links: { code: "https://github.com/meetkothari-08/CareerRecommendation" },
+    links: { code: "https://github.com/meetkothari-08/CareerRecommendation", paper: "https://ieeexplore.ieee.org/document/11188226" },
   },
   {
     id: "shelfie",
@@ -109,7 +109,7 @@ export const projects = [
       "Reached 84% precision and 89% F1; published at IEEE ICBDS 2025.",
     ],
     stack: ["Graph Neural Networks", "GNNExplainer", "Python"],
-    links: {},
+    links: { paper: "https://ieeexplore.ieee.org/document/11379815" },
   },
   {
     id: "instagram",
@@ -128,24 +128,6 @@ export const projects = [
     ],
     stack: ["SQL", "PostgreSQL", "DuckDB", "Power BI", "DAX"],
     links: { code: "https://github.com/meetkothari-08/SQL-Project" },
-  },
-  {
-    id: "erp",
-    title: "Dealer ERP Platform",
-    tagline: "Mobile-first ERP for small B2B suppliers: inventory, orders, GST invoicing",
-    year: "2026",
-    categories: ["Full-stack"],
-    glyph: "flow",
-    metric: { value: "7", label: "business modules, end to end" },
-    summary:
-      "A production-ready dealer management system for unorganised B2B suppliers (bearings, auto parts, hardware), covering the full order-to-cash flow.",
-    highlights: [
-      "Order workflow from placed → approved → dispatched → delivered, with automatic inventory reduction and low-stock alerts.",
-      "GST-compliant invoice generation (CGST/SGST), partial payments and outstanding-dues tracking.",
-      "Supabase Postgres with row-level security so every business only sees its own data.",
-    ],
-    stack: ["Next.js 14", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
-    links: {},
   },
   {
     id: "credit",
@@ -190,11 +172,10 @@ export const experiences = [
     period: "Sep 2026 — Present",
     place: "College Station, TX",
     points: [
-      "Manage metadata and collection records in OAKTrust, a 71K+ digital-object institutional repository.",
-      "Process CSV-based datasets and run metadata quality reviews to improve accuracy, consistency and discoverability.",
-      "Use user testing and workflow analysis to find process improvements that strengthen data integrity.",
+      "Analyze and validate metadata across 71K+ research papers, dissertations and theses in OAKTrust, auditing 8,000 records to identify 12 types of errors and raising metadata completeness from 85% to 94%.",
+      "Develop a two-layer metadata extraction pipeline combining OCR with AI-based verification, processing 20K+ records at 92% accuracy and cutting processing time from 3 minutes to 8 seconds per record.",
     ],
-    tags: ["Metadata", "Data Quality", "CSV pipelines"],
+    tags: ["Metadata", "Data Quality", "OCR", "AI Verification"],
   },
   {
     role: "Data Science Intern",
@@ -203,8 +184,7 @@ export const experiences = [
     place: "Mumbai, India",
     points: [
       "Built an end-to-end customer lifetime value model for 20,000+ insurance policies across 18 features, reaching R² of 0.92.",
-      "Engineered a RAG-based insurance document retrieval system over 70 documents using chunking, embeddings and semantic search.",
-      "Selected for additional AI projects based on model performance and delivery.",
+      "Built a RAG-based retrieval system over 500 insurance policy documents using chunking, embeddings and semantic search, answering 86% of 200 test questions correctly with a 6.3-second average response.",
     ],
     tags: ["ML", "RAG", "LLMs", "Insurance"],
   },
@@ -214,9 +194,9 @@ export const experiences = [
     period: "Jun 2024 — Aug 2024",
     place: "Mumbai, India",
     points: [
-      "Translated business requirements into functional specifications for Microsoft Dynamics 365 Business Central.",
-      "Mapped sales, purchasing and billing workflows and executed 30+ functional test scenarios.",
-      "Worked across client and consultant teams to close process gaps and align ERP workflows with operations.",
+      "Translated business requirements from 4 clients into 30+ functional specifications for Microsoft Dynamics 365 Business Central.",
+      "Mapped 3 end-to-end ERP processes across sales, purchasing and billing, executing 30+ functional test scenarios that uncovered 20+ gaps and defects.",
+      "Recommended process improvements to resolve each issue, aligning system workflows with client operations.",
     ],
     tags: ["ERP", "Dynamics 365", "Process Analysis"],
   },
@@ -228,12 +208,14 @@ export const publications = [
     title: "Design and Implementation of an AI-Based Career Advisor Using Cognitive Profiling and Skills Analytics",
     note: "Scopus-indexed IEEE proceedings · 86% recommendation relevance across 100 test profiles",
     project: "careerrec",
+    link: "https://ieeexplore.ieee.org/document/11188226",
   },
   {
     venue: "IEEE ICBDS 2025",
     title: "Multi-Modal Machine Learning for Blockchain Fraud Detection: Integrating Graph Neural Networks with Explainable AI",
     note: "Hybrid GNN + XAI framework · 84% precision, 89% F1-score",
     project: "fraud",
+    link: "https://ieeexplore.ieee.org/document/11379815",
   },
 ];
 
@@ -243,12 +225,14 @@ export const education = [
     degree: "MS, Management Information Systems",
     period: "2026 — 2028",
     detail: "GPA 4.0 / 4.0",
+    coursework: "Advanced Database Management · Advanced Systems Design & Analysis · Project Management",
   },
   {
     school: "D.J. Sanghvi College of Engineering",
     degree: "B.Tech, Computer Science & Engineering (Data Science)",
     period: "2022 — 2026",
     detail: "GPA 3.71 / 4.0",
+    coursework: "Machine Learning · Data Visualization · Time Series · Statistics · Big Data Analytics",
   },
 ];
 
@@ -277,6 +261,6 @@ export const skillGroups = [
 ];
 
 export const certifications = [
-  "AWS Academy Graduate — Cloud Foundations",
-  "Accenture North America — Data Analytics & Visualization Job Simulation",
+  { name: "AWS Academy Graduate — Cloud Foundations", url: "https://www.credly.com/badges/d320ede9-beca-4aa6-a9ec-1335aae121b8/public_url" },
+  { name: "Accenture North America — Data Analytics & Visualization Job Simulation" },
 ];

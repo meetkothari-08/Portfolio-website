@@ -62,10 +62,19 @@ export default function ProjectDrawer({ project, onClose }) {
                 <span key={s}>{s}</span>
               ))}
             </div>
-            {project.links.code && (
-              <a className="button button-primary drawer-link" href={project.links.code} target="_blank" rel="noreferrer">
-                View code on GitHub <FiArrowUpRight />
-              </a>
+            {(project.links.code || project.links.paper) && (
+              <div className="drawer-links">
+                {project.links.code && (
+                  <a className="button button-primary" href={project.links.code} target="_blank" rel="noreferrer">
+                    View code on GitHub <FiArrowUpRight />
+                  </a>
+                )}
+                {project.links.paper && (
+                  <a className={`button ${project.links.code ? "button-ghost" : "button-primary"}`} href={project.links.paper} target="_blank" rel="noreferrer">
+                    Read the paper <FiArrowUpRight />
+                  </a>
+                )}
+              </div>
             )}
           </motion.aside>
         </motion.div>
