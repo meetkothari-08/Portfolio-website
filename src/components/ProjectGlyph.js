@@ -179,7 +179,35 @@ function Bars({ rand }) {
   );
 }
 
-const MAP = { graph: Graph, cluster: Cluster, rank: Rank, galaxy: Galaxy, line: Line, pareto: Pareto, flow: Flow, tiers: Tiers, bars: Bars };
+function Diff({ rand }) {
+  // Two filings side by side: last year on the left, this year on the right.
+  const rows = Array.from({ length: 9 }, (_, i) => ({ w: 0.45 + rand() * 0.5, kind: [2, 6].includes(i) ? "mod" : i === 4 ? "add" : i === 8 ? "del" : "same" }));
+  const colW = 128;
+  return (
+    <g>
+      {[22, 170].map((x, side) => (
+        <g key={x}>
+          <rect x={x} y={8} width={colW} height={H - 16} rx={8} className="g-ring" />
+          {rows.map((r, i) => {
+            const y = 20 + i * 14;
+            const hidden = (side === 0 && r.kind === "add") || (side === 1 && r.kind === "del");
+            const cls = r.kind === "same" ? "g-fill" : r.kind === "add" ? "g-hot" : r.kind === "del" ? "g-del" : side === 1 ? "g-cyan-fill" : "g-fill";
+            return hidden ? (
+              <line key={i} x1={x + 10} y1={y + 3} x2={x + colW - 10} y2={y + 3} className="g-line g-dash" />
+            ) : (
+              <rect key={i} x={x + 10} y={y} width={(colW - 20) * r.w} height={6} rx={3} className={cls} />
+            );
+          })}
+        </g>
+      ))}
+      {rows.map((r, i) =>
+        r.kind === "mod" ? <line key={i} x1={150} y1={23 + i * 14} x2={170} y2={23 + i * 14} className="g-path" /> : null
+      )}
+    </g>
+  );
+}
+
+const MAP = { graph: Graph, cluster: Cluster, rank: Rank, galaxy: Galaxy, line: Line, pareto: Pareto, flow: Flow, tiers: Tiers, bars: Bars, diff: Diff };
 
 export default function ProjectGlyph({ type, seed }) {
   const content = useMemo(() => {

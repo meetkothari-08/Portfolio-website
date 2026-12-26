@@ -14,6 +14,27 @@ export const categories = ["All", "AI / ML", "Data Engineering", "Analytics"];
 
 export const projects = [
   {
+    id: "sec-delta",
+    title: "SEC Filing Change Detection",
+    tagline: "Daily pipeline that finds what changed in SEC filings versus each company's prior year",
+    year: "2026",
+    categories: ["Data Engineering", "AI / ML", "Analytics"],
+    glyph: "diff",
+    featured: true,
+    metric: { value: "93.9%", label: "change-type accuracy (controlled-edit benchmark)" },
+    summary:
+      "A 10-K runs to hundreds of pages and most of it repeats last year. This pipeline ingests SEC EDGAR filings, lines up every risk factor with its counterpart from the prior filing, and serves a ranked feed of what was added, removed or reworded, alongside XBRL financial changes and 8-K events. Inspired by the ‘Lazy Prices’ research on what investors miss in filing changes.",
+    highlights: [
+      "Built a bronze → silver → gold pipeline (EDGAR → DuckDB → dbt star schema with tests), orchestrated daily in Dagster; every stage is incremental and idempotent.",
+      "Aligned 4,138 risk factors across 118 year-over-year pairs with sentence-transformer embeddings, classifying change type at 93.9% accuracy (macro F1 0.94) vs 75.1% for cosine similarity alone.",
+      "Extracted the Risk Factors section from 149 of 150 10-Ks, and 96% of stored financials match the numbers printed in the filing; 150 filings parse in 73 seconds.",
+      "LLM labels for category and materiality use structured output, Pydantic validation and an evidence check that every quote exists in the source text.",
+      "Served through a Streamlit dashboard (daily feed, company view, leaderboard) and a watchlist digest, with Docker and CI.",
+    ],
+    stack: ["Python", "DuckDB", "dbt", "Dagster", "sentence-transformers", "Pydantic", "Streamlit", "Docker", "GitHub Actions"],
+    links: { code: "https://github.com/meetkothari-08/sec-filing-change-detection" },
+  },
+  {
     id: "gigavolt",
     title: "Gigavolt",
     tagline: "Multi-model data platform and hybrid RAG engine for battery field service",
