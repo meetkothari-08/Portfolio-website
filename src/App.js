@@ -282,13 +282,13 @@ function App() {
             })}
           </motion.div>
 
-          <motion.div layout className="bento">
+          <motion.div layout className="project-grid">
             <AnimatePresence mode="popLayout">
               {visible.map((p, i) => (
                 <motion.div
                   layout
                   key={p.id}
-                  className={`bento-cell ${p.featured && filter === "All" ? "is-featured" : ""}`}
+                  className="project-cell"
                   initial={{ opacity: 0, y: 24, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
@@ -303,6 +303,7 @@ function App() {
                     onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpenProject(p))}
                   >
                     <div className="card-visual">
+                      <span className="card-index">{String(projects.indexOf(p) + 1).padStart(2, "0")}</span>
                       <ProjectGlyph type={p.glyph} seed={p.id} />
                     </div>
                     <div className="card-body">
@@ -312,6 +313,12 @@ function App() {
                       </div>
                       <h3>{p.title}</h3>
                       <p>{p.tagline}</p>
+                      <div className="card-stack">
+                        {p.stack.slice(0, 3).map((s) => (
+                          <span key={s}>{s}</span>
+                        ))}
+                        {p.stack.length > 3 && <span>+{p.stack.length - 3}</span>}
+                      </div>
                       <div className="card-footer">
                         <div className="card-metric">
                           <strong>{p.metric.value}</strong>
@@ -325,6 +332,20 @@ function App() {
                   </SpotlightCard>
                 </motion.div>
               ))}
+              <motion.div layout key="github-more" className="project-cell" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <SpotlightCard className="project-card more-card" tilt={false}>
+                  <a href={profile.github} target="_blank" rel="noreferrer" className="more-link">
+                    <FiGithub className="more-icon" />
+                    <div>
+                      <h3>More on GitHub</h3>
+                      <p>Code, READMEs and experiments behind these projects and others in progress.</p>
+                    </div>
+                    <span className="card-open" aria-hidden="true">
+                      <FiArrowUpRight />
+                    </span>
+                  </a>
+                </SpotlightCard>
+              </motion.div>
             </AnimatePresence>
           </motion.div>
         </section>
