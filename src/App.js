@@ -104,6 +104,14 @@ function App() {
   const timelineRef = useRef(null);
   const { scrollYProgress: timelineProgress } = useScroll({ target: timelineRef, offset: ["start 75%", "end 60%"] });
 
+  // The browser tries to jump to a #section link before React has rendered the page,
+  // so on first load scroll to it ourselves once it exists.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el) requestAnimationFrame(() => el.scrollIntoView());
+  }, []);
+
   // Page-wide soft glow that trails the cursor.
   useEffect(() => {
     const onMove = (e) => {
