@@ -20,7 +20,6 @@ export const projects = [
     year: "2026",
     categories: ["Data Engineering", "AI / ML", "Analytics"],
     glyph: "diff",
-    featured: true,
     metric: { value: "93.9%", label: "change-type accuracy (controlled-edit benchmark)" },
     summary:
       "A 10-K runs to hundreds of pages and most of it repeats last year. This pipeline ingests SEC EDGAR filings, lines up every risk factor with its counterpart from the prior filing, and serves a ranked feed of what was added, removed or reworded, alongside XBRL financial changes and 8-K events. Inspired by the ‘Lazy Prices’ research on what investors miss in filing changes.",
@@ -41,7 +40,6 @@ export const projects = [
     year: "2026",
     categories: ["Data Engineering", "AI / ML"],
     glyph: "cluster",
-    featured: true,
     metric: { value: "46/46", label: "automated DB checks passing" },
     summary:
       "Turns messy ERP extracts, technical PDFs and battery telemetry into a question-answering system for field engineers. Each data type lands in the store built for it, and a local LLM answers with citations checked against the evidence it retrieved.",
@@ -61,7 +59,6 @@ export const projects = [
     year: "2025",
     categories: ["AI / ML"],
     glyph: "rank",
-    featured: true,
     badge: "IEEE Published",
     metric: { value: "86%", label: "relevance across 100 test profiles (IEEE)" },
     summary:
@@ -82,7 +79,6 @@ export const projects = [
     year: "2026",
     categories: ["AI / ML", "Analytics"],
     glyph: "galaxy",
-    featured: true,
     metric: { value: "4×", label: "NDCG@10 vs popularity baseline" },
     summary:
       "Takes the messy Book-Crossing dataset from raw CSVs to a usable product: a reproducible cleaning pipeline, five recommendation models behind one interface, leakage-free evaluation and an interactive Streamlit app.",
@@ -93,24 +89,6 @@ export const projects = [
       "Shipped explained recs, group picks and a ‘novelty dial’, backed by 75 tests and CI.",
     ],
     stack: ["Python", "pandas", "NumPy", "SciPy", "scikit-learn", "Streamlit", "pytest"],
-    links: {},
-  },
-  {
-    id: "portfolio-lab",
-    title: "Portfolio Lab",
-    tagline: "Risk-profiled investing for India, backtested honestly on 14 years of data",
-    year: "2026",
-    categories: ["AI / ML", "Analytics"],
-    glyph: "line",
-    metric: { value: "14 yrs", label: "of walk-forward backtests, after costs" },
-    summary:
-      "A rewrite of my final-year project that answers two questions with month-by-month backtests that only use data available at the time: how should an investor split money across asset classes, and can ML pick Indian stocks that beat the rest?",
-    highlights: [
-      "Five investor profiles across Indian & US equity, gold, gilts and cash; the aggressive mix beat a Nifty-only portfolio (13.4% vs 10.7% CAGR) with a smaller drawdown.",
-      "Compared Ridge, LightGBM and momentum stock-rankers retrained yearly; reported IC and t-stats instead of cherry-picked returns.",
-      "Used SHAP to catch survivorship bias in the first model and documented the strategies that didn't work.",
-    ],
-    stack: ["Python", "LightGBM", "SHAP", "pandas", "Streamlit", "pytest"],
     links: {},
   },
   {
@@ -165,23 +143,6 @@ export const projects = [
       "Handled preprocessing, feature analysis and model evaluation end to end.",
     ],
     stack: ["Python", "scikit-learn", "pandas", "Random Forest"],
-    links: {},
-  },
-  {
-    id: "sales",
-    title: "Sales Performance Dashboards",
-    tagline: "Interactive Tableau dashboards with time-series forecasting",
-    year: "2022",
-    categories: ["Analytics"],
-    glyph: "bars",
-    metric: { value: "3", label: "lenses: trend, product, region" },
-    summary:
-      "Interactive dashboards that break down sales trends, product performance and regional drivers, with a forecast to support planning.",
-    highlights: [
-      "Highlighted the key sales drivers by product and region for data-driven decisions.",
-      "Added time-series forecasting of future sales for strategic planning.",
-    ],
-    stack: ["Tableau", "Time Series", "Excel"],
     links: {},
   },
 ];
