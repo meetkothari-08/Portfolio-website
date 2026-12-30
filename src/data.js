@@ -112,25 +112,6 @@ export const projects = [
     links: {},
   },
   {
-    id: "fraud",
-    title: "Blockchain Fraud Detection",
-    tagline: "Graph neural networks with explainable AI for suspicious transactions",
-    year: "2025",
-    categories: ["AI / ML"],
-    glyph: "graph",
-    badge: "IEEE Published",
-    metric: { value: "89%", label: "F1-score on transaction graph" },
-    summary:
-      "A graph-based fraud detection framework that identifies suspicious transaction behaviour while making the model's decisions interpretable to analysts.",
-    highlights: [
-      "Modelled a transaction network with 10,000+ nodes, 12 node features and 8 edge features.",
-      "Used GNNExplainer to surface the sub-graphs and features behind each fraud flag.",
-      "Reached 84% precision and 89% F1; published at IEEE ICBDS 2025.",
-    ],
-    stack: ["Graph Neural Networks", "GNNExplainer", "Python"],
-    links: { paper: "https://ieeexplore.ieee.org/document/11379815" },
-  },
-  {
     id: "instagram",
     title: "Instagram Engagement Analysis",
     tagline: "What actually drives engagement across 30,000 posts, in SQL and Power BI",
@@ -216,7 +197,6 @@ export const publications = [
     venue: "IEEE ICBDS 2025",
     title: "Multi-Modal Machine Learning for Blockchain Fraud Detection: Integrating Graph Neural Networks with Explainable AI",
     note: "Hybrid GNN + XAI framework · 84% precision, 89% F1-score",
-    project: "fraud",
     link: "https://ieeexplore.ieee.org/document/11379815",
   },
 ];
@@ -226,7 +206,7 @@ export const education = [
     school: "Texas A&M University · Mays Business School",
     degree: "MS, Management Information Systems",
     period: "2026 — 2028",
-    detail: "GPA 4.0 / 4.0",
+    detail: "GPA 3.75 / 4.0",
     coursework: "Advanced Database Management · Advanced Systems Design & Analysis · Project Management",
   },
   {
