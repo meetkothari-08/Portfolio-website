@@ -167,6 +167,8 @@ main,footer,.nav-wrap{position:relative;z-index:2}
 .g-cyan,.g-cyan-fill{fill:var(--accent-2);opacity:.75}
 .g-hot{fill:var(--accent)}
 .g-del{fill:#ff7a7a;opacity:.75}
+.g-del-ring{fill:rgba(255,122,122,.1);stroke:#ff7a7a}
+.g-del-stroke{fill:none;stroke:#ff7a7a;stroke-width:2;stroke-linecap:round}
 .g-ring{fill:none;stroke:rgba(255,255,255,.22)}
 .g-hot-ring{fill:rgba(184,255,99,.1);stroke:var(--accent)}
 .g-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(184,255,99,.5))}

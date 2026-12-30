@@ -14,6 +14,26 @@ export const categories = ["All", "AI / ML", "Data Engineering", "Analytics"];
 
 export const projects = [
   {
+    id: "self-healing",
+    title: "Self-Healing Data Pipeline",
+    tagline: "An AI agent that diagnoses broken pipelines and proposes sandbox-tested fixes",
+    year: "2026",
+    categories: ["Data Engineering", "AI / ML"],
+    glyph: "heal",
+    metric: { value: "84/84", label: "injected faults detected and root-caused" },
+    summary:
+      "Streams live Wikipedia edits through a pipeline guarded by quality checks. When a check fails, an LLM agent investigates like an on-call engineer, finds the root cause and opens a pull request with a fix tested in a sandbox; a person decides whether to merge. A chaos harness breaks the pipeline on purpose and scores every diagnosis against the known answer.",
+    highlights: [
+      "Built a streaming pipeline: validated events through Redpanda into an append-only Postgres warehouse with idempotent loading, modelled in dbt and orchestrated with Airflow.",
+      "Detection on volume, freshness, schema, nulls and bot share plus dbt tests; failures become deduplicated incidents that close by themselves.",
+      "LangGraph agent with 12 read-only tools under fixed call, token, cost and time limits. Its database role can only read and there is no merge code.",
+      "Across 100 chaos trials: 84/84 faults detected, 0/16 false alarms, 84/84 root causes correct (vs 79 for a rule-based runbook and 38 for the same LLM without tools), and 91% of fixes accepted by the sandbox checks.",
+      "Median 50 seconds from detection to a tested fix; a Streamlit dashboard shows pipeline health, agent runs and benchmark results.",
+    ],
+    stack: ["Python", "Redpanda", "PostgreSQL", "dbt", "Airflow", "LangGraph", "Claude API", "Streamlit", "Docker"],
+    links: { code: "https://github.com/meetkothari-08/self-healing-pipeline" },
+  },
+  {
     id: "sec-delta",
     title: "SEC Filing Change Detection",
     tagline: "Daily pipeline that finds what changed in SEC filings versus each company's prior year",

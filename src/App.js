@@ -332,6 +332,7 @@ function App() {
                   </SpotlightCard>
                 </motion.div>
               ))}
+              {visible.length % 2 === 1 && (
               <motion.div layout key="github-more" className="project-cell" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <SpotlightCard className="project-card more-card" tilt={false}>
                   <a href={profile.github} target="_blank" rel="noreferrer" className="more-link">
@@ -346,6 +347,7 @@ function App() {
                   </a>
                 </SpotlightCard>
               </motion.div>
+              )}
             </AnimatePresence>
           </motion.div>
         </section>

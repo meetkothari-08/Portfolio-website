@@ -207,7 +207,31 @@ function Diff({ rand }) {
   );
 }
 
-const MAP = { graph: Graph, cluster: Cluster, rank: Rank, galaxy: Galaxy, line: Line, pareto: Pareto, flow: Flow, tiers: Tiers, bars: Bars, diff: Diff };
+function Heal() {
+  // A pipeline of stages: one breaks (red) and a green patched path routes around it.
+  const xs = [36, 98, 160, 222, 284];
+  const y = 96;
+  return (
+    <g>
+      {xs.slice(0, -1).map((x, i) =>
+        i === 1 || i === 2 ? (
+          <line key={i} x1={x + 14} y1={y} x2={xs[i + 1] - 14} y2={y} className="g-line g-dash" />
+        ) : (
+          <line key={i} x1={x + 14} y1={y} x2={xs[i + 1] - 14} y2={y} className="g-path-muted" />
+        )
+      )}
+      <path d={`M ${xs[1]} ${y - 14} C ${xs[1]} 34, ${xs[3]} 34, ${xs[3]} ${y - 14}`} className="g-path" />
+      {xs.map((x, i) => (
+        <circle key={x} cx={x} cy={y} r={14} className={i === 2 ? "g-del-ring" : i === 1 || i === 3 ? "g-hot-ring" : "g-ring"} />
+      ))}
+      <path d={`M ${xs[2] - 6} ${y - 6} L ${xs[2] + 6} ${y + 6} M ${xs[2] + 6} ${y - 6} L ${xs[2] - 6} ${y + 6}`} className="g-del-stroke" />
+      <circle cx={160} cy={40} r={4} className="g-hot g-pulse" />
+      <text x={160} y={140} className="g-label">sandbox-tested patch</text>
+    </g>
+  );
+}
+
+const MAP = { graph: Graph, cluster: Cluster, rank: Rank, galaxy: Galaxy, line: Line, pareto: Pareto, flow: Flow, tiers: Tiers, bars: Bars, diff: Diff, heal: Heal };
 
 export default function ProjectGlyph({ type, seed }) {
   const content = useMemo(() => {

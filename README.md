@@ -12,7 +12,7 @@ Personal portfolio for Meet Kothari, MS in Management Information Systems at Tex
 
 ## Editing content
 
-All text lives in [`src/data.js`](src/data.js): profile links, projects, experience, publications, education, leadership and skills. Add a project by appending an object to `projects` (pick a `glyph` from `diff`, `graph`, `cluster`, `rank`, `galaxy`, `line`, `pareto`, `flow`, `tiers`, `bars`).
+All text lives in [`src/data.js`](src/data.js): profile links, projects, experience, publications, education, leadership and skills. Add a project by appending an object to `projects` (pick a `glyph` from `heal`, `diff`, `graph`, `cluster`, `rank`, `galaxy`, `line`, `pareto`, `flow`, `tiers`, `bars`).
 
 Replace `public/MeetKothari-Resume.pdf` to update the résumé every button links to.
 
