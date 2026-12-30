@@ -69,7 +69,6 @@ main,footer,.nav-wrap{position:relative;z-index:2}
 .hero-social{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--muted);font-size:13px}
 .hero-social a,.hero-social span{display:inline-flex;align-items:center;gap:7px;pointer-events:auto}
 .hero-social a:hover{color:var(--text)}
-.hero-hint{position:absolute;right:max(20px,calc((100vw - var(--max))/2));bottom:36px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.7}
 
 /* ---------- buttons & chips ---------- */
 .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:999px;font-size:14px;font-weight:700;transition:.25s var(--ease);white-space:nowrap}
@@ -286,8 +285,7 @@ footer{width:min(calc(100% - 40px),var(--max));margin:auto;border-top:1px solid 
   .scramble{white-space:normal}
   .hero-lede{font-size:16px}
   .hero-actions .button{flex:1}
-  .hero-hint{left:16px;right:auto;bottom:28px}
-  .section{padding-top:96px}
+    .section{padding-top:96px}
   .section-heading{margin-bottom:38px}
   .section-heading h2{font-size:clamp(32px,9vw,42px)}
   .section-heading p{font-size:16px}

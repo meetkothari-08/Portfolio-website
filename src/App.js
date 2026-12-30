@@ -206,9 +206,6 @@ function App() {
               </span>
             </div>
           </motion.div>
-          <div className="hero-hint" aria-hidden="true">
-            move your cursor · click to send a ripple
-          </div>
         </section>
 
         <section className="marquee" aria-label="Focus areas">
